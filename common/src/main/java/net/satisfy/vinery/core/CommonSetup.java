@@ -33,7 +33,13 @@ public final class CommonSetup {
 
     private static void registerFlammables() {
         addFlammable(5, 20, DARK_CHERRY_PLANKS.get(), DARK_CHERRY_SLAB.get(), DARK_CHERRY_STAIRS.get(), DARK_CHERRY_FENCE.get(),
-                DARK_CHERRY_FENCE_GATE.get());
+                DARK_CHERRY_FENCE_GATE.get(), DARK_CHERRY_BEAM.get(), DARK_CHERRY_FLOORBOARD.get(),
+                OAK_LATTICE.get(), SPRUCE_LATTICE.get(), CHERRY_LATTICE.get(), BIRCH_LATTICE.get(), DARK_OAK_LATTICE.get(),
+                ACACIA_LATTICE.get(), BAMBOO_LATTICE.get(), JUNGLE_LATTICE.get(), MANGROVE_LATTICE.get(), DARK_CHERRY_LATTICE.get());
+        addFlammable(15, 100, GRAPEVINE_STEM.get());
+        addFlammable(60, 20, WHITE_GRAPE_BAG.get(), RED_GRAPE_BAG.get(), CHERRY_BAG.get(), APPLE_BAG.get(),
+                WHITE_SAVANNA_GRAPE_BAG.get(), RED_SAVANNA_GRAPE_BAG.get(), WHITE_TAIGA_GRAPE_BAG.get(), RED_TAIGA_GRAPE_BAG.get(),
+                WHITE_JUNGLE_GRAPE_BAG.get(), RED_JUNGLE_GRAPE_BAG.get());
         addFlammable(5, 5, STRIPPED_DARK_CHERRY_LOG.get(), DARK_CHERRY_LOG.get(), APPLE_LOG.get(),
                 STRIPPED_DARK_CHERRY_WOOD.get(), DARK_CHERRY_WOOD.get(), APPLE_WOOD.get());
         addFlammable(30, 60, DARK_CHERRY_LEAVES.get(), GRAPEVINE_LEAVES.get(), APPLE_LEAVES.get());
@@ -73,6 +79,17 @@ public final class CommonSetup {
                 SAVANNA_RED_GRAPE,
                 SAVANNA_WHITE_GRAPE_SEEDS,
                 SAVANNA_WHITE_GRAPE);
+        addCompostable(0.85F,
+                WHITE_GRAPE_BAG,
+                RED_GRAPE_BAG,
+                CHERRY_BAG,
+                APPLE_BAG,
+                WHITE_SAVANNA_GRAPE_BAG,
+                RED_SAVANNA_GRAPE_BAG,
+                WHITE_TAIGA_GRAPE_BAG,
+                RED_TAIGA_GRAPE_BAG,
+                WHITE_JUNGLE_GRAPE_BAG,
+                RED_JUNGLE_GRAPE_BAG);
     }
 
     @SafeVarargs

@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "Custom"
+license = "All Rights Reserved"
 issueTrackerURL = "https://github.com/satisfyu/Let-s-Do-Hub"
 
 [[mixins]]
@@ -47,7 +47,7 @@ side = "BOTH"
 [[dependencies.vinery]]
 modId = "foundation"
 type = "required"
-versionRange = "[1.0.7,)"
+versionRange = "[1.1.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

@@ -43,7 +43,7 @@ repositories {
 
 
 dependencies {
-    include(modImplementation("net.satisfy.foundation:foundation-fabric:${rootProject.foundation_version}") { transitive = false })
+    modImplementation("net.satisfy.foundation:foundation-fabric:${rootProject.foundation_version}") { transitive = false }
     modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-fabric:$rei_version") { exclude group: 'net.fabricmc', module: 'fabric-loader' }
     modImplementation "com.terraformersmc:modmenu:${rootProject.mod_menu_version}"
@@ -124,9 +124,11 @@ modrinth {
     gameVersions = [rootProject.minecraft_version]
     loaders = ["fabric"]
     uploadFile = remapJar
+    syncBodyFrom = rootProject.file("readme.md").text
     additionalFiles = [tasks.sourcesJar.archiveFile]
 
     dependencies {
+        required.project "lets-do-foundation"
         required.project "architectury-api"
         required.project "cloth-config"
     }
@@ -144,6 +146,7 @@ tasks.register("curseforge704465", net.darkhax.curseforgegradle.TaskPublishCurse
     mainFile.addGameVersion(rootProject.minecraft_version)
     mainFile.addModLoader("Fabric")
     mainFile.addEnvironment("Client", "Server")
+    mainFile.addRequirement("lets-do-foundation")
     mainFile.addRequirement("architectury-api", "cloth-config")
 }
 

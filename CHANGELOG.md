@@ -1,3 +1,21 @@
+[1.5.7]
+
+**Changed**
+* Foundation is no longer bundled inside the mod. It is now a separate required download, Modrinth and CurseForge install it automatically
+* The creative tab tooltip now has a colored frame and shows the mod id, like the other Let's Do mods
+* The config screen now opens through the shared Let's Do config screen
+* Chorus Wine now teleports you forward in the direction you are looking instead of to a random spot
+
+**Fixed**
+* Creeper's Crush exploded on every tick while the effect lasted, it now explodes once when the effect ends
+* Mobs no longer try to walk through Pale Stems
+* Breaking a potted Dark Cherry Sapling now drops the pot and the sapling again
+* Foxes now also eat Savanna, Taiga and Jungle grapes
+* Dark Cherry Beams, Floorboards, Lattices, the Grapevine Stem and all fruit bags now burn
+* Fruit bags can now be composted
+* The recipe unlocks for the Dark Cherry Planks, Big Table, Shelf and the Apple Press work again, and broken recipe unlocks for removed items are gone
+
+***
 [1.5.6]
 
 **Added**

@@ -47,7 +47,7 @@ configurations {
 }
 
 dependencies {
-    include(modImplementation("net.satisfy.foundation:foundation-neoforge:${rootProject.foundation_version}") { transitive = false })
+    modImplementation("net.satisfy.foundation:foundation-neoforge:${rootProject.foundation_version}") { transitive = false }
     neoForge "net.neoforged:neoforge:${neo_forge_version}"
     modApi "dev.architectury:architectury-neoforge:${architectury_version}"
 
@@ -129,6 +129,7 @@ modrinth {
     additionalFiles = [tasks.sourcesJar.archiveFile]
 
     dependencies {
+        required.project "lets-do-foundation"
         required.project "architectury-api"
     }
 }
@@ -145,5 +146,6 @@ tasks.register("curseforge704465", net.darkhax.curseforgegradle.TaskPublishCurse
     mainFile.addGameVersion(rootProject.minecraft_version)
     mainFile.addModLoader("NeoForge")
     mainFile.addEnvironment("Client", "Server")
+    mainFile.addRequirement("lets-do-foundation")
     mainFile.addRequirement("architectury-api")
 }

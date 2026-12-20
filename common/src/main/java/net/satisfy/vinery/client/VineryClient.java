@@ -1,5 +1,7 @@
 package net.satisfy.vinery.client;
 
+import net.satisfy.foundation.client.creative.CreativeTabTooltips;
+import net.satisfy.foundation.rarity.FoundationRarity;
 import net.satisfy.foundation.client.armor.ArmorModels;
 import net.satisfy.foundation.client.creative.CreativeSideTabs;
 import net.satisfy.foundation.overlay.BlockInfoOverlay;
@@ -47,6 +49,7 @@ import static net.satisfy.vinery.core.registry.ObjectRegistry.*;
 public class VineryClient {
 
     public static void onInitializeClient() {
+        CreativeTabTooltips.register(TabRegistry.VINERY_TAB.getKey(), FoundationRarity.solid("vinery:wine", 0xC2456B));
         RenderTypeRegistry.register(RenderType.cutout(),
                 RED_GRAPE_BUSH.get(), WHITE_GRAPE_BUSH.get(), DARK_CHERRY_DOOR.get(), FERMENTATION_BARREL.get(),
                 MELLOHI_WINE.get(), CLARK_WINE.get(), BOLVAR_WINE.get(), CHERRY_WINE.get(),

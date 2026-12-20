@@ -1,4 +1,4 @@
-![Vinery](https://lets-do.ch/assets/mod-logos/vinery.webp)
+![Vinery](https://lets-do.ch/assets/mod-logos/vinery.webp?v=3)
 
 <br>
 
@@ -22,7 +22,7 @@ Vinery adds a brand new way of creating luxurious beverages using intuitive mech
 
 <br>
 
-Ferment wine to your heart's desire. Cherrish time.
+Ferment wine to your heart's desire. Cherish time.
 
 <br>
 
@@ -117,6 +117,6 @@ Pressing, fermenting, and aging, that is the vine of life.
 
 <p align="center">
   <a href="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection">GitHub</a> •
-  <a href="https://discord.gg/Jb2bgpYr">Discord</a> •
+  <a href="https://discord.gg/xa8DCaYFyq">Discord</a> •
   <a href="https://www.patreon.com/c/u78595058">Patreon</a>
 </p>

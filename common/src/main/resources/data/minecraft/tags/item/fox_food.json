@@ -6,15 +6,15 @@
       "required": false
     },
     {
-      "id": "vinery:savanna_red_grape",
+      "id": "vinery:savanna_grapes_red",
       "required": false
     },
     {
-      "id": "vinery:taiga_red_grape",
+      "id": "vinery:taiga_grapes_red",
       "required": false
     },
     {
-      "id": "vinery:jungle_red_grape",
+      "id": "vinery:jungle_grapes_red",
       "required": false
     },
     {
@@ -22,15 +22,15 @@
       "required": false
     },
     {
-      "id": "vinery:savanna_white_grape",
+      "id": "vinery:savanna_grapes_white",
       "required": false
     },
     {
-      "id": "vinery:taiga_white_grape",
+      "id": "vinery:taiga_grapes_white",
       "required": false
     },
     {
-      "id": "vinery:jungle_white_grape",
+      "id": "vinery:jungle_grapes_white",
       "required": false
     }
   ]
