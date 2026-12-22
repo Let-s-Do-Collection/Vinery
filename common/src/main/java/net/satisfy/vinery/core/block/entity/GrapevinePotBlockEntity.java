@@ -38,14 +38,6 @@ public class GrapevinePotBlockEntity extends BlockEntity {
         return progress;
     }
 
-    public int getStomps() {
-        return Math.min(stompsNeeded(), progress / POINTS_PER_STOMP);
-    }
-
-    public boolean isStomped() {
-        return progress >= pointsNeeded();
-    }
-
     public long getStompStart() {
         return stompStart;
     }

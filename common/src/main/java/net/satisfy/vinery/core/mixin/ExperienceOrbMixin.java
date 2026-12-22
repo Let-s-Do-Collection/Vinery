@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class ExperienceOrbMixin {
     @ModifyVariable(
             method = "playerTouch",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;giveExperiencePoints(I)V"),
+            at = @At(value = "STORE", ordinal = 0),
             ordinal = 0
     )
     private int modifyExperienceAmount(int originalAmount, Player player) {

@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.satisfy.vinery.core.block.GrapevinePotBasin;
 import net.satisfy.vinery.core.block.GrapevinePotBlock;
 import net.satisfy.vinery.core.block.entity.ApplePressBlockEntity;
 import net.satisfy.vinery.core.block.entity.FermentationBarrelBlockEntity;
@@ -173,13 +174,8 @@ public final class VineryCommands {
             source.sendFailure(Component.translatableWithFallback("command.vinery.pot.not_pot", "That isn't a Grapevine Pot"));
             return 0;
         }
-        int progress = GrapevinePotBlockEntity.pointsNeeded() - GrapevinePotBlockEntity.POINTS_PER_STOMP;
-        int stage = GrapevinePotBlock.FULL_STAGE + progress * (GrapevinePotBlock.MAX_STAGE - GrapevinePotBlock.FULL_STAGE) / GrapevinePotBlockEntity.pointsNeeded();
-        level.setBlockAndUpdate(pos, state
-                .setValue(GrapevinePotBlock.GRAPEVINE_TYPE, type)
-                .setValue(GrapevinePotBlock.STORAGE, GrapevinePotBlock.MAX_GRAPES)
-                .setValue(GrapevinePotBlock.STAGE, stage));
-        pot.setProgress(progress);
+        GrapevinePotBasin basin = GrapevinePotBasin.of(level, pos);
+        basin.apply(level, basin.capacity(), basin.pointsNeeded() - GrapevinePotBlockEntity.POINTS_PER_STOMP, type, false);
         source.sendSuccess(() -> Component.translatableWithFallback("command.vinery.pot.filled", "Filled with %s, one jump left", grapeId), true);
         return 1;
     }

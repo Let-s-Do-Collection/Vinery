@@ -12,6 +12,7 @@ public final class ExtraModels {
     public static final int POT_STAGES = 6;
     private static final ResourceLocation[] RED_POT_CONTENT = potContent("red");
     private static final ResourceLocation[] WHITE_POT_CONTENT = potContent("white");
+    public static final ResourceLocation POT_POST = Vinery.identifier("block/grapevine_pot_post");
 
     private ExtraModels() {
     }
@@ -19,6 +20,7 @@ public final class ExtraModels {
     public static List<ResourceLocation> all() {
         List<ResourceLocation> models = new ArrayList<>(List.of(RED_POT_CONTENT));
         models.addAll(List.of(WHITE_POT_CONTENT));
+        models.add(POT_POST);
         return models;
     }
 

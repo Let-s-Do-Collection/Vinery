@@ -1,0 +1,80 @@
+{
+  "credit": "Made by Satisfy",
+  "textures": {
+    "2": "vinery:block/pot_bottom",
+    "3": "vinery:block/pot_side",
+    "particle": "vinery:block/pot_bottom"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        0
+      ],
+      "to": [
+        15,
+        10,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            16
+          ],
+          "texture": "#3"
+        },
+        "east": {
+          "uv": [
+            0,
+            3.5,
+            0.5,
+            8
+          ],
+          "texture": "#3"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            16
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            3.5,
+            6,
+            8
+          ],
+          "texture": "#3"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            15,
+            7
+          ],
+          "rotation": 180,
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ],
+          "texture": "#2",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "credit": "Made by Satisfy",
+  "textures": {
+    "2": "vinery:block/pot_bottom",
+    "3": "vinery:block/pot_side",
+    "particle": "vinery:block/pot_bottom"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        0
+      ],
+      "to": [
+        15,
+        1,
+        1
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ],
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            1,
+            0,
+            15,
+            1
+          ],
+          "texture": "#2",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

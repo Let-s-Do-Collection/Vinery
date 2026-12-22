@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.satisfy.foundation.overlay.BlockInfoProvider;
 import net.satisfy.foundation.overlay.InfoSection;
+import net.satisfy.vinery.core.block.GrapevinePotBasin;
 import net.satisfy.vinery.core.block.GrapevinePotBlock;
 import net.satisfy.vinery.core.block.entity.GrapevinePotBlockEntity;
 import net.satisfy.vinery.core.registry.GrapeTypeRegistry;
@@ -39,9 +40,10 @@ public class GrapevinePotInfoProvider implements BlockInfoProvider {
         if (!(level.getBlockEntity(pos) instanceof GrapevinePotBlockEntity pot)) {
             return List.of();
         }
+        GrapevinePotBasin basin = GrapevinePotBasin.of(level, pos);
         int stage = state.getValue(GrapevinePotBlock.STAGE);
-        int grapes = state.getValue(GrapevinePotBlock.STORAGE);
-        GrapeType type = state.getValue(GrapevinePotBlock.GRAPEVINE_TYPE);
+        int grapes = basin.grapes();
+        GrapeType type = basin.type();
         List<InfoSection> sections = new ArrayList<>();
 
         if (stage == 0 || grapes == 0) {
@@ -52,15 +54,15 @@ public class GrapevinePotInfoProvider implements BlockInfoProvider {
 
         if (stage < GrapevinePotBlock.FULL_STAGE) {
             sections.add(InfoSection.icons(Component.translatable("hud.vinery.grapevine_pot.in_pot"), List.of(new ItemStack(type.getFruit(), grapes)), InfoSection.ROW_COLUMNS).withDecorations());
-            sections.add(InfoSection.title(Component.translatable("hud.vinery.grapevine_pot.filled", grapes, GrapevinePotBlock.MAX_GRAPES).withStyle(ChatFormatting.GRAY)));
+            sections.add(InfoSection.title(Component.translatable("hud.vinery.grapevine_pot.filled", grapes, basin.capacity()).withStyle(ChatFormatting.GRAY)));
             sections.add(InfoSection.title(Component.translatable("hud.vinery.grapevine_pot.more_hint", type.getFruit().getDescription()).withStyle(ChatFormatting.GRAY)));
             return sections;
         }
 
         if (GrapevinePotBlock.isStompable(state)) {
-            int stomps = pot.getProgress() > 0 ? pot.getStomps() : (stage - GrapevinePotBlock.FULL_STAGE) * GrapevinePotBlockEntity.stompsNeeded() / (GrapevinePotBlock.MAX_STAGE - GrapevinePotBlock.FULL_STAGE);
+            int stomps = basin.progress() > 0 ? basin.stomps() : (stage - GrapevinePotBlock.FULL_STAGE) * basin.stompsNeeded() / (GrapevinePotBlock.MAX_STAGE - GrapevinePotBlock.FULL_STAGE);
             List<Component> lines = new ArrayList<>();
-            lines.add(Component.translatable("hud.vinery.grapevine_pot.stomped", stomps, GrapevinePotBlockEntity.stompsNeeded()).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("hud.vinery.grapevine_pot.stomped", stomps, basin.stompsNeeded()).withStyle(ChatFormatting.GRAY));
             Player player = Minecraft.getInstance().player;
             int bonus = PlatformHelper.getGrapevinePotHeavyArmorBonus();
             if (player != null && bonus > 0 && GrapevinePotBlock.isHeavyArmored(player)) {
@@ -71,7 +73,7 @@ public class GrapevinePotInfoProvider implements BlockInfoProvider {
             return sections;
         }
 
-        int bottles = GrapevinePotBlock.bottlesLeft(state);
+        int bottles = basin.bottles();
         if (bottles > 0) {
             sections.add(InfoSection.icons(Component.translatable("hud.vinery.grapevine_pot.ready").withStyle(ChatFormatting.GREEN), List.of(new ItemStack(type.getBottle(), bottles)), InfoSection.ROW_COLUMNS).withDecorations());
             sections.add(InfoSection.title(Component.translatable("hud.vinery.grapevine_pot.bottle_hint", ObjectRegistry.WINE_BOTTLE.get().asItem().getDescription()).withStyle(ChatFormatting.GRAY)));
