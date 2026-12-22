@@ -5,6 +5,7 @@
 * The creative tab tooltip now has a colored frame and shows the mod id, like the other Let's Do mods
 * The config screen now opens through the shared Let's Do config screen
 * Chorus Wine now teleports you forward in the direction you are looking instead of to a random spot
+* Adjusted the seat height of the Dark Cherry Chair
 
 **Fixed**
 * Creeper's Crush exploded on every tick while the effect lasted, it now explodes once when the effect ends
