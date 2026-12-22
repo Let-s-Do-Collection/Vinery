@@ -7,6 +7,7 @@
 * Foundation is no longer bundled inside the mod. It is now a separate required download, Modrinth and CurseForge install it automatically
 * Chorus Wine now teleports you forward in the direction you are looking instead of to a random spot
 * Adjusted Dark Cherry Chair seat height
+* Updated the Simplified Chinese translation (thanks to pasicou)
 
 **Fixed**
 * The Experience effect from Mojang Noir gives bonus XP again
